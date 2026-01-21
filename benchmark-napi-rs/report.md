@@ -11,33 +11,33 @@
 ────────────────────────────────────────────────────────────
 
    Array size: 10,000 elements
-   JavaScript: 0.7581ms (1319 ops/sec)
-   Rust:       0.5156ms (1939 ops/sec)
-   ⚡ Speedup: 1.5x
+   JavaScript: 0.4769ms (2096 ops/sec)
+   Rust:       0.5243ms (1907 ops/sec)
+   ⚡ Speedup: 0.9x
 
    Array size: 100,000 elements
-   JavaScript: 14.9541ms (66 ops/sec)
-   Rust:       6.8368ms (146 ops/sec)
-   ⚡ Speedup: 2.2x
+   JavaScript: 15.2698ms (65 ops/sec)
+   Rust:       6.6652ms (150 ops/sec)
+   ⚡ Speedup: 2.3x
 
    Array size: 1,000,000 elements
-   JavaScript: 174.2938ms (5 ops/sec)
-   Rust:       71.2261ms (14 ops/sec)
-   ⚡ Speedup: 2.4x
+   JavaScript: 173.8507ms (5 ops/sec)
+   Rust:       70.4628ms (14 ops/sec)
+   ⚡ Speedup: 2.5x
 
 
 🔢 Test 2: Fibonacci
 ────────────────────────────────────────────────────────────
 
    Fibonacci(40)
-   JavaScript: 0.0004ms
-   Rust:       0.0003ms
-   ⚡ Speedup: 1.3x
+   JavaScript: 0.0006ms
+   Rust:       0.0001ms
+   ⚡ Speedup: 6.0x
 
    Fibonacci(50)
-   JavaScript: 0.0005ms
+   JavaScript: 0.0004ms
    Rust:       0.0001ms
-   ⚡ Speedup: 5.0x
+   ⚡ Speedup: 4.0x
 
    Fibonacci(70)
    JavaScript: 0.0005ms
@@ -54,57 +54,57 @@
 ────────────────────────────────────────────────────────────
 
    Array size: 10,000 elements
-   JavaScript: 2.6559ms
-   Rust:       1.8380ms
-   ⚡ Speedup: 1.4x
+   JavaScript: 2.4421ms
+   Rust:       1.8133ms
+   ⚡ Speedup: 1.3x
 
    Array size: 100,000 elements
-   JavaScript: 37.9232ms
-   Rust:       20.7568ms
+   JavaScript: 38.8739ms
+   Rust:       21.0795ms
    ⚡ Speedup: 1.8x
 
    Array size: 500,000 elements
-   JavaScript: 240.4996ms
-   Rust:       103.7615ms
-   ⚡ Speedup: 2.3x
+   JavaScript: 253.1159ms
+   Rust:       104.6107ms
+   ⚡ Speedup: 2.4x
 
 
 🔍 Test 4: Count Primes (Sieve of Eratosthenes)
 ────────────────────────────────────────────────────────────
 
    Primes up to: 100,000
-   JavaScript: 1.5486ms
-   Rust:       0.1964ms
-   ⚡ Speedup: 7.9x
+   JavaScript: 1.7364ms
+   Rust:       0.1975ms
+   ⚡ Speedup: 8.8x
 
    Primes up to: 1,000,000
-   JavaScript: 18.6625ms
-   Rust:       2.2714ms
-   ⚡ Speedup: 8.2x
+   JavaScript: 19.3579ms
+   Rust:       2.2035ms
+   ⚡ Speedup: 8.8x
 
    Primes up to: 10,000,000
-   JavaScript: 298.5383ms
-   Rust:       38.3465ms
-   ⚡ Speedup: 7.8x
+   JavaScript: 250.4806ms
+   Rust:       27.1144ms
+   ⚡ Speedup: 9.2x
 
 
 🔐 Test 5: String Hashing
 ────────────────────────────────────────────────────────────
 
    String length: 1,000 characters
-   JavaScript: 0.0746ms
-   Rust:       0.0022ms
-   ⚡ Speedup: 33.9x
+   JavaScript: 0.0714ms
+   Rust:       0.0014ms
+   ⚡ Speedup: 51.0x
 
    String length: 10,000 characters
-   JavaScript: 0.7606ms
+   JavaScript: 0.7609ms
    Rust:       0.0116ms
    ⚡ Speedup: 65.6x
 
    String length: 100,000 characters
-   JavaScript: 9.1301ms
-   Rust:       0.1143ms
-   ⚡ Speedup: 79.9x
+   JavaScript: 7.4649ms
+   Rust:       0.1136ms
+   ⚡ Speedup: 65.7x
 
 
 ╔══════════════════════════════════════════════════════════════════╗
@@ -114,24 +114,24 @@
 ┌────────────────────┬──────────────┬──────────┬──────────┬─────────┐
 │ Test               │ Size         │ JS (ms)  │ Rust (ms)│ Speedup │
 ├────────────────────┼──────────────┼──────────┼──────────┼─────────┤
-│ Financial Metrics  │       10,000 │   0.7581 │   0.5156 │    1.5x │
-│ Financial Metrics  │      100,000 │  14.9541 │   6.8368 │    2.2x │
-│ Financial Metrics  │    1,000,000 │ 174.2938 │  71.2261 │    2.4x │
-│ Fibonacci          │           40 │   0.0004 │   0.0003 │    1.3x │
-│ Fibonacci          │           50 │   0.0005 │   0.0001 │    5.0x │
+│ Financial Metrics  │       10,000 │   0.4769 │   0.5243 │    0.9x │
+│ Financial Metrics  │      100,000 │  15.2698 │   6.6652 │    2.3x │
+│ Financial Metrics  │    1,000,000 │ 173.8507 │  70.4628 │    2.5x │
+│ Fibonacci          │           40 │   0.0006 │   0.0001 │    6.0x │
+│ Fibonacci          │           50 │   0.0004 │   0.0001 │    4.0x │
 │ Fibonacci          │           70 │   0.0005 │   0.0001 │    5.0x │
 │ Fibonacci          │           90 │   0.0006 │   0.0001 │    6.0x │
-│ Sort               │       10,000 │   2.6559 │   1.8380 │    1.4x │
-│ Sort               │      100,000 │  37.9232 │  20.7568 │    1.8x │
-│ Sort               │      500,000 │ 240.4996 │ 103.7615 │    2.3x │
-│ Count Primes       │      100,000 │   1.5486 │   0.1964 │    7.9x │
-│ Count Primes       │    1,000,000 │  18.6625 │   2.2714 │    8.2x │
-│ Count Primes       │   10,000,000 │ 298.5383 │  38.3465 │    7.8x │
-│ String Hash        │        1,000 │   0.0746 │   0.0022 │   33.9x │
-│ String Hash        │       10,000 │   0.7606 │   0.0116 │   65.6x │
-│ String Hash        │      100,000 │   9.1301 │   0.1143 │   79.9x │
+│ Sort               │       10,000 │   2.4421 │   1.8133 │    1.3x │
+│ Sort               │      100,000 │  38.8739 │  21.0795 │    1.8x │
+│ Sort               │      500,000 │ 253.1159 │ 104.6107 │    2.4x │
+│ Count Primes       │      100,000 │   1.7364 │   0.1975 │    8.8x │
+│ Count Primes       │    1,000,000 │  19.3579 │   2.2035 │    8.8x │
+│ Count Primes       │   10,000,000 │ 250.4806 │  27.1144 │    9.2x │
+│ String Hash        │        1,000 │   0.0714 │   0.0014 │   51.0x │
+│ String Hash        │       10,000 │   0.7609 │   0.0116 │   65.6x │
+│ String Hash        │      100,000 │   7.4649 │   0.1136 │   65.7x │
 └────────────────────┴──────────────┴──────────┴──────────┴─────────┘
 
-   📈 Average speedup: 14.5x
+   📈 Average speedup: 15.1x
 
 

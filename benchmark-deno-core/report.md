@@ -1,67 +1,70 @@
 
 ╔══════════════════════════════════════════════════════════════════╗
-║          BENCHMARK: Rust executing JavaScript (deno_core)        ║
+║     BENCHMARK OPTIMIZADO: Rust + JavaScript (deno_core)          ║
 ╚══════════════════════════════════════════════════════════════════╝
 
 ⏱️  Test 1: Runtime Initialization Time
 ────────────────────────────────────────────────────────────
    V8 Runtime Initialization:
-   - Mean:  5.923 ms
-   - Min:   5.349 ms
-   - Max:   9.630 ms
+   - Mean:  5.732 ms
+   - Min:   5.216 ms
+   - Max:   10.607 ms
 
-📦 Test 2: JavaScript Code Execution
+📦 Test 2: JavaScript Code Execution (OPTIMIZED)
 ────────────────────────────────────────────────────────────
 
    Array size: 1000 elements
-   JavaScript (via deno_core): 1.557 ms (642 ops/sec)
-   Pure Rust:                  0.008 ms (118965 ops/sec)
-   V8 Overhead:                185.2x
+   JS Optimizado (runtime reutilizado): 0.033 ms (30106 ops/sec)
+   Rust puro:                           0.004 ms (278963 ops/sec)
+   V8 Overhead:                         9.3x
 
    Array size: 10000 elements
-   JavaScript (via deno_core): 4.956 ms (202 ops/sec)
-   Pure Rust:                  0.046 ms (21957 ops/sec)
-   V8 Overhead:                108.8x
+   JS Optimizado (runtime reutilizado): 0.208 ms (4811 ops/sec)
+   Rust puro:                           0.036 ms (28002 ops/sec)
+   V8 Overhead:                         5.8x
 
    Array size: 100000 elements
-   JavaScript (via deno_core): 21.885 ms (46 ops/sec)
-   Pure Rust:                  0.461 ms (2168 ops/sec)
-   V8 Overhead:                47.5x
+   JS Optimizado (runtime reutilizado): 2.329 ms (429 ops/sec)
+   Rust puro:                           0.354 ms (2822 ops/sec)
+   V8 Overhead:                         6.6x
 
-🔄 Test 3: JavaScript calling Rust operations (ops)
+🔄 Test 3: Operaciones bidireccionales (OPTIMIZADO con batch)
 ────────────────────────────────────────────────────────────
 
-   1000 bidirectional calls per iteration:
-   - Total time: 2.989 ms
-   - Throughput: 334505 ops/sec
+   1000 usuarios procesados:
+   - Llamadas individuales: 1.155 ms (865730 ops/sec)
+   - Llamada batch:         1.289 ms (775626 ops/sec)
+   - Mejora batch:          0.9x
 
-🔌 Test 4: Plugin System (business rules in JS)
+🔌 Test 4: Sistema de plugins (COMPARACIÓN: JS vs Rust)
 ────────────────────────────────────────────────────────────
 
-   Payment plugin (500 transactions per batch):
-   - Time per batch: 2.245 ms
-   - Throughput: 222754 payments/sec
+   Plugin de pagos (500 transacciones por batch):
+   - Lógica en JS:   0.647 ms (773021 pagos/sec)
+   - Lógica en Rust: 0.455 ms (1098547 pagos/sec)
+   - Mejora Rust:    1.4x
 
-♻️  Test 5: Reused runtime vs new each time
+♻️  Test 5: Impacto de reutilizar runtime
 ────────────────────────────────────────────────────────────
 
-   1000 executions of simple code:
-   - New runtime each time:  6132.9 ms (163 ops/sec)
-   - Reused runtime:         0.7 ms (1368972 ops/sec)
-   - Speedup from reusing:   8395.8x
+   1000 ejecuciones de código simple:
+   - Runtime nuevo cada vez:  6168.5 ms (162 ops/sec)
+   - Runtime reutilizado:     0.8 ms (1316595 ops/sec)
+   - Mejora por reutilizar:   8121.4x
 
 ╔══════════════════════════════════════════════════════════════════╗
-║                           SUMMARY                                ║
+║                    RESUMEN DE OPTIMIZACIONES                     ║
 ╚══════════════════════════════════════════════════════════════════╝
 
-   ✅ deno_core allows executing JavaScript from Rust
-   ✅ 'ops' allow calling Rust code from JavaScript
-   ✅ V8 is very fast once initialized
-   ✅ Reusing the runtime significantly improves performance
+   🎯 Optimizaciones aplicadas:
+   1. Reutilización del runtime V8 (evita init de ~6ms)
+   2. Código JS optimizado (bucles simples, Float64Array)
+   3. Procesamiento batch (reduce cruces JS<->Rust)
+   4. Lógica pesada movida a Rust (op_rust_process_payments)
 
-   Ideal use cases:
-   - Dynamic plugin systems
-   - Configurable business rules without recompiling
-   - Scripting for advanced users
-   - Runtime expression evaluation
+   📊 Mejores prácticas:
+   - SIEMPRE reutilizar el runtime V8
+   - Usar operaciones batch para múltiples items
+   - Mover cálculos pesados a Rust ops
+   - JS solo para orquestación y lógica ligera
 

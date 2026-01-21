@@ -1,4 +1,4 @@
-# Rust + JavaScript Benchmarks
+# Rust + JavaScript Bidirectional  Benchmarks
 
 This repository contains three benchmark projects to test bidirectional integration between Rust and JavaScript/TypeScript.
 

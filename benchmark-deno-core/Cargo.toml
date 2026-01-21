@@ -1,8 +1,8 @@
 [package]
-name = "benchmark-deno"
-version = "1.0.0"
+name = "benchmark-deno-optimized"
+version = "2.0.0"
 edition = "2021"
-description = "Benchmark: Rust executing JavaScript with deno_core"
+description = "Benchmark OPTIMIZADO: Rust executing JavaScript with deno_core"
 
 [dependencies]
 # deno_core - Deno's JS runtime
@@ -18,3 +18,5 @@ tokio = { version = "1", features = ["full"] }
 [profile.release]
 opt-level = 3
 lto = true
+codegen-units = 1
+panic = "abort"
