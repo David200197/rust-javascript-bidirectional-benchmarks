@@ -1,0 +1,20 @@
+[package]
+name = "benchmark-deno"
+version = "1.0.0"
+edition = "2021"
+description = "Benchmark: Rust ejecutando JavaScript con deno_core"
+
+[dependencies]
+# deno_core - El runtime JS de Deno
+deno_core = "0.311"
+
+# Serialización
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async runtime (requerido por deno_core)
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+opt-level = 3
+lto = true
