@@ -2,3 +2,4 @@
 **/target/
 # mkctx - generated context
 mkctx/
+**/Cargo.lock

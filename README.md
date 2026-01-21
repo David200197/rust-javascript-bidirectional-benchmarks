@@ -7,7 +7,7 @@ This repository contains three benchmark projects to test bidirectional integrat
 ```
 rust-js-benchmarks/
 ├── benchmark-napi-rs/       # JS → Rust (accelerate Node.js with Rust)
-├── benchmark-rustyscript/   # Rust → JS (add flexibility to Rust with JS/TS)
+├── benchmark-deno-core/   # Rust → JS (add flexibility to Rust with JS/TS)
 └── benchmark-comparison/    # General comparison
 ```
 
@@ -32,9 +32,9 @@ npm run build:native
 npm run benchmark
 ```
 
-### 2. Benchmark rustyscript (Rust → JS)
+### 2. Benchmark deno-core (Rust → JS)
 ```bash
-cd benchmark-rustyscript
+cd benchmark-deno-core
 cargo run --release
 ```
 
@@ -50,7 +50,7 @@ npm run compare
 | Project | Direction | Use case | Metrics |
 |---------|-----------|----------|---------|
 | napi-rs | JS → Rust | Heavy financial calculations | ops/sec, latency |
-| rustyscript | Rust → JS | Dynamic plugins | startup time, throughput |
+| deno-core | Rust → JS | Dynamic plugins | startup time, throughput |
 | comparison | Both | Side-by-side comparison | comparative table |
 
 ## Expected results
