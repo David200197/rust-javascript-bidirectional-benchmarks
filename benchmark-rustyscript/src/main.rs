@@ -12,22 +12,22 @@ struct FinancialMetrics {
 }
 
 // ============================================================================
-// Operaciones de Rust expuestas a JavaScript
+// Rust operations exposed to JavaScript
 // ============================================================================
 
-/// Operación síncrona: suma dos números
+/// Synchronous operation: adds two numbers
 #[op2(fast)]
 fn op_rust_add(a: f64, b: f64) -> f64 {
     a + b
 }
 
-/// Operación síncrona: multiplica dos números
+/// Synchronous operation: multiplies two numbers
 #[op2(fast)]
 fn op_rust_multiply(a: f64, b: f64) -> f64 {
     a * b
 }
 
-/// Operación que simula query a base de datos
+/// Operation that simulates database query
 #[op2]
 #[serde]
 fn op_rust_query_user(user_id: i32) -> serde_json::Value {
@@ -41,14 +41,14 @@ fn op_rust_query_user(user_id: i32) -> serde_json::Value {
     })
 }
 
-// Extensión que registra las operaciones
+// Extension that registers the operations
 deno_core::extension!(
     benchmark_ops,
     ops = [op_rust_add, op_rust_multiply, op_rust_query_user]
 );
 
 // ============================================================================
-// Funciones auxiliares
+// Helper functions
 // ============================================================================
 
 fn create_runtime() -> JsRuntime {
@@ -110,14 +110,14 @@ fn calculate_metrics_rust(prices: &[f64]) -> FinancialMetrics {
 async fn main() -> Result<(), AnyError> {
     println!();
     println!("╔══════════════════════════════════════════════════════════════════╗");
-    println!("║          BENCHMARK: Rust ejecutando JavaScript (deno_core)       ║");
+    println!("║          BENCHMARK: Rust executing JavaScript (deno_core)        ║");
     println!("╚══════════════════════════════════════════════════════════════════╝");
     println!();
 
     // ========================================================================
-    // Test 1: Tiempo de inicialización del runtime
+    // Test 1: Runtime initialization time
     // ========================================================================
-    println!("⏱️  Test 1: Tiempo de inicialización del Runtime");
+    println!("⏱️  Test 1: Runtime Initialization Time");
     println!("{}", "─".repeat(60));
 
     let iterations = 100;
@@ -133,16 +133,16 @@ async fn main() -> Result<(), AnyError> {
     let min = times.iter().cloned().fold(f64::INFINITY, f64::min);
     let max = times.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
     
-    println!("   Inicialización del Runtime V8:");
+    println!("   V8 Runtime Initialization:");
     println!("   - Mean:  {:.3} ms", mean);
     println!("   - Min:   {:.3} ms", min);
     println!("   - Max:   {:.3} ms", max);
 
     // ========================================================================
-    // Test 2: Ejecución de JavaScript puro
+    // Test 2: Pure JavaScript execution
     // ========================================================================
     println!();
-    println!("📦 Test 2: Ejecución de código JavaScript");
+    println!("📦 Test 2: JavaScript Code Execution");
     println!("{}", "─".repeat(60));
 
     let js_financial_code = r#"
@@ -178,7 +178,7 @@ async fn main() -> Result<(), AnyError> {
     let test_sizes = [1000, 10000, 100000];
     
     for size in test_sizes {
-        println!("\n   Array size: {} elementos", size);
+        println!("\n   Array size: {} elements", size);
         
         let prices = generate_prices(size);
         let prices_json = serde_json::to_string(&prices)?;
@@ -190,10 +190,10 @@ async fn main() -> Result<(), AnyError> {
         for _ in 0..iterations {
             let mut runtime = create_runtime();
             
-            // Cargar la función
+            // Load the function
             runtime.execute_script("<setup>", js_financial_code.to_string())?;
             
-            // Ejecutar con los datos
+            // Execute with the data
             let code = format!("calculateMetrics({})", prices_json);
             
             let start = Instant::now();
@@ -204,7 +204,7 @@ async fn main() -> Result<(), AnyError> {
         let mean_js = times_js.iter().sum::<f64>() / times_js.len() as f64;
         println!("   JavaScript (via deno_core): {:.3} ms ({:.0} ops/sec)", mean_js, 1000.0 / mean_js);
         
-        // Benchmark Rust puro
+        // Benchmark pure Rust
         let mut times_rust: Vec<f64> = Vec::new();
         
         for _ in 0..iterations {
@@ -214,23 +214,23 @@ async fn main() -> Result<(), AnyError> {
         }
         
         let mean_rust = times_rust.iter().sum::<f64>() / times_rust.len() as f64;
-        println!("   Rust puro:                  {:.3} ms ({:.0} ops/sec)", mean_rust, 1000.0 / mean_rust);
+        println!("   Pure Rust:                  {:.3} ms ({:.0} ops/sec)", mean_rust, 1000.0 / mean_rust);
         
         if mean_rust > 0.0 {
             let overhead = mean_js / mean_rust;
-            println!("   Overhead de V8:             {:.1}x", overhead);
+            println!("   V8 Overhead:                {:.1}x", overhead);
         }
     }
 
     // ========================================================================
-    // Test 3: Llamadas a operaciones de Rust desde JavaScript
+    // Test 3: Calling Rust operations from JavaScript
     // ========================================================================
     println!();
-    println!("🔄 Test 3: JavaScript llamando operaciones de Rust (ops)");
+    println!("🔄 Test 3: JavaScript calling Rust operations (ops)");
     println!("{}", "─".repeat(60));
 
     let js_with_ops = r#"
-        // Las operaciones de Rust están disponibles en Deno.core.ops
+        // Rust operations are available in Deno.core.ops
         const { op_rust_add, op_rust_multiply, op_rust_query_user } = Deno.core.ops;
         
         function processUser(userId) {
@@ -240,7 +240,7 @@ async fn main() -> Result<(), AnyError> {
             return { user, final_amount };
         }
         
-        // Ejecutar múltiples veces
+        // Execute multiple times
         let results = [];
         for (let i = 0; i < 1000; i++) {
             results.push(processUser(i));
@@ -260,18 +260,18 @@ async fn main() -> Result<(), AnyError> {
     }
 
     let mean = times.iter().sum::<f64>() / times.len() as f64;
-    let ops_per_call = 1000.0; // 1000 llamadas por iteración
+    let ops_per_call = 1000.0; // 1000 calls per iteration
     let total_ops_per_sec = (ops_per_call * 1000.0) / mean;
     
-    println!("\n   1000 llamadas bidireccionales por iteración:");
-    println!("   - Tiempo total: {:.3} ms", mean);
+    println!("\n   1000 bidirectional calls per iteration:");
+    println!("   - Total time: {:.3} ms", mean);
     println!("   - Throughput: {:.0} ops/sec", total_ops_per_sec);
 
     // ========================================================================
-    // Test 4: Plugin de descuentos (caso de uso real)
+    // Test 4: Discount plugin (real use case)
     // ========================================================================
     println!();
-    println!("🔌 Test 4: Sistema de plugins (reglas de negocio en JS)");
+    println!("🔌 Test 4: Plugin System (business rules in JS)");
     println!("{}", "─".repeat(60));
 
     let discount_plugin = r#"
@@ -303,7 +303,7 @@ async fn main() -> Result<(), AnyError> {
             return { userId, discount, fee, total, tier: user.tier };
         }
 
-        // Procesar batch de pagos
+        // Process payment batch
         let payments = [];
         for (let i = 0; i < 500; i++) {
             payments.push(processPayment(i, 100 + i * 10, i % 100));
@@ -325,18 +325,18 @@ async fn main() -> Result<(), AnyError> {
     let mean = times.iter().sum::<f64>() / times.len() as f64;
     let payments_per_sec = (500.0 * 1000.0) / mean;
     
-    println!("\n   Plugin de pagos (500 transacciones por batch):");
-    println!("   - Tiempo por batch: {:.3} ms", mean);
-    println!("   - Throughput: {:.0} pagos/sec", payments_per_sec);
+    println!("\n   Payment plugin (500 transactions per batch):");
+    println!("   - Time per batch: {:.3} ms", mean);
+    println!("   - Throughput: {:.0} payments/sec", payments_per_sec);
 
     // ========================================================================
-    // Test 5: Comparación con runtime reutilizado
+    // Test 5: Comparison with reused runtime
     // ========================================================================
     println!();
-    println!("♻️  Test 5: Runtime reutilizado vs nuevo cada vez");
+    println!("♻️  Test 5: Reused runtime vs new each time");
     println!("{}", "─".repeat(60));
 
-    // Con runtime nuevo cada vez
+    // With new runtime each time
     let simple_code = "1 + 1";
     let iterations = 1000;
     
@@ -347,7 +347,7 @@ async fn main() -> Result<(), AnyError> {
     }
     let time_new = start.elapsed().as_secs_f64() * 1000.0;
     
-    // Con runtime reutilizado
+    // With reused runtime
     let mut runtime = create_runtime();
     let start = Instant::now();
     for _ in 0..iterations {
@@ -355,29 +355,29 @@ async fn main() -> Result<(), AnyError> {
     }
     let time_reuse = start.elapsed().as_secs_f64() * 1000.0;
     
-    println!("\n   {} ejecuciones de código simple:", iterations);
-    println!("   - Runtime nuevo cada vez:  {:.1} ms ({:.0} ops/sec)", time_new, iterations as f64 * 1000.0 / time_new);
-    println!("   - Runtime reutilizado:     {:.1} ms ({:.0} ops/sec)", time_reuse, iterations as f64 * 1000.0 / time_reuse);
-    println!("   - Speedup reutilizando:    {:.1}x", time_new / time_reuse);
+    println!("\n   {} executions of simple code:", iterations);
+    println!("   - New runtime each time:  {:.1} ms ({:.0} ops/sec)", time_new, iterations as f64 * 1000.0 / time_new);
+    println!("   - Reused runtime:         {:.1} ms ({:.0} ops/sec)", time_reuse, iterations as f64 * 1000.0 / time_reuse);
+    println!("   - Speedup from reusing:   {:.1}x", time_new / time_reuse);
 
     // ========================================================================
-    // Resumen
+    // Summary
     // ========================================================================
     println!();
     println!("╔══════════════════════════════════════════════════════════════════╗");
-    println!("║                         RESUMEN                                  ║");
+    println!("║                           SUMMARY                                ║");
     println!("╚══════════════════════════════════════════════════════════════════╝");
     println!();
-    println!("   ✅ deno_core permite ejecutar JavaScript desde Rust");
-    println!("   ✅ Las 'ops' permiten llamar código Rust desde JavaScript");
-    println!("   ✅ V8 es muy rápido una vez inicializado");
-    println!("   ✅ Reutilizar el runtime mejora significativamente el rendimiento");
+    println!("   ✅ deno_core allows executing JavaScript from Rust");
+    println!("   ✅ 'ops' allow calling Rust code from JavaScript");
+    println!("   ✅ V8 is very fast once initialized");
+    println!("   ✅ Reusing the runtime significantly improves performance");
     println!();
-    println!("   Casos de uso ideales:");
-    println!("   - Sistemas de plugins dinámicos");
-    println!("   - Reglas de negocio configurables sin recompilar");
-    println!("   - Scripting para usuarios avanzados");
-    println!("   - Evaluación de expresiones en tiempo de ejecución");
+    println!("   Ideal use cases:");
+    println!("   - Dynamic plugin systems");
+    println!("   - Configurable business rules without recompiling");
+    println!("   - Scripting for advanced users");
+    println!("   - Runtime expression evaluation");
     println!();
 
     Ok(())

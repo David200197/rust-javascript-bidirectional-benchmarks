@@ -1,31 +1,31 @@
 /**
- * Implementaciones JavaScript puras de las funciones de benchmark
- * Para comparar con las versiones Rust
+ * Pure JavaScript implementations of benchmark functions
+ * For comparison with Rust versions
  */
 
 /**
- * Calcula métricas financieras completas
- * @param {number[]} prices - Array de precios
- * @returns {Object} Métricas calculadas
+ * Calculates complete financial metrics
+ * @param {number[]} prices - Array of prices
+ * @returns {Object} Calculated metrics
  */
 function calculateFinancialMetrics(prices) {
   const n = prices.length;
   
-  // Media
+  // Mean
   const mean = prices.reduce((a, b) => a + b, 0) / n;
   
-  // Desviación estándar
+  // Standard deviation
   const squaredDiffs = prices.map(p => Math.pow(p - mean, 2));
   const variance = squaredDiffs.reduce((a, b) => a + b, 0) / n;
   const stdDev = Math.sqrt(variance);
   
-  // Retornos
+  // Returns
   const returns = [];
   for (let i = 1; i < n; i++) {
     returns.push((prices[i] - prices[i-1]) / prices[i-1]);
   }
   
-  // Sharpe Ratio (anualizado)
+  // Sharpe Ratio (annualized)
   const avgReturn = returns.reduce((a, b) => a + b, 0) / returns.length;
   const returnVariance = returns
     .map(r => Math.pow(r - avgReturn, 2))
@@ -44,7 +44,7 @@ function calculateFinancialMetrics(prices) {
     if (drawdown > maxDrawdown) maxDrawdown = drawdown;
   }
   
-  // Volatilidad anualizada
+  // Annualized volatility
   const volatility = returnStdDev * Math.sqrt(252);
   
   // Skewness
@@ -56,14 +56,14 @@ function calculateFinancialMetrics(prices) {
 }
 
 /**
- * Suma simple
+ * Simple sum
  */
 function sum(a, b) {
   return a + b;
 }
 
 /**
- * Fibonacci iterativo
+ * Iterative Fibonacci
  */
 function fibonacci(n) {
   if (n <= 1) return BigInt(n);
@@ -78,14 +78,14 @@ function fibonacci(n) {
 }
 
 /**
- * Ordenamiento de array
+ * Array sorting
  */
 function sortNumbers(numbers) {
   return [...numbers].sort((a, b) => a - b);
 }
 
 /**
- * Cuenta números primos hasta n (Criba de Eratóstenes)
+ * Counts prime numbers up to n (Sieve of Eratosthenes)
  */
 function countPrimes(n) {
   if (n < 2) return 0;
@@ -107,20 +107,20 @@ function countPrimes(n) {
 }
 
 /**
- * Hash simple de string
+ * Simple string hash
  */
 function hashString(input) {
   let hash = 5381n;
   for (let i = 0; i < input.length; i++) {
     const c = BigInt(input.charCodeAt(i));
     hash = ((hash << 5n) + hash) + c;
-    hash = hash & 0xFFFFFFFFFFFFFFFFn; // Mantener en 64 bits
+    hash = hash & 0xFFFFFFFFFFFFFFFFn; // Keep in 64 bits
   }
   return hash.toString(16).padStart(16, '0');
 }
 
 /**
- * Procesa un batch de datos
+ * Processes a data batch
  */
 function processDataBatch(data) {
   return data

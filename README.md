@@ -1,28 +1,28 @@
 # Rust + JavaScript Benchmarks
 
-Este repositorio contiene tres proyectos de benchmark para probar la integración bidireccional entre Rust y JavaScript/TypeScript.
+This repository contains three benchmark projects to test bidirectional integration between Rust and JavaScript/TypeScript.
 
-## Estructura
+## Structure
 
 ```
 rust-js-benchmarks/
-├── benchmark-napi-rs/       # JS → Rust (acelerar Node.js con Rust)
-├── benchmark-rustyscript/   # Rust → JS (flexibilizar Rust con JS/TS)
-└── benchmark-comparison/    # Comparación general
+├── benchmark-napi-rs/       # JS → Rust (accelerate Node.js with Rust)
+├── benchmark-rustyscript/   # Rust → JS (add flexibility to Rust with JS/TS)
+└── benchmark-comparison/    # General comparison
 ```
 
-## Requisitos
+## Requirements
 
-### Para todos los proyectos
+### For all projects
 - **Rust**: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
-- **Node.js**: v18+ recomendado
+- **Node.js**: v18+ recommended
 
-### Para benchmark-napi-rs
+### For benchmark-napi-rs
 ```bash
 npm install -g @napi-rs/cli
 ```
 
-## Ejecución rápida
+## Quick Start
 
 ### 1. Benchmark napi-rs (JS → Rust)
 ```bash
@@ -38,21 +38,21 @@ cd benchmark-rustyscript
 cargo run --release
 ```
 
-### 3. Comparación general
+### 3. General comparison
 ```bash
 cd benchmark-comparison
 npm install
 npm run compare
 ```
 
-## Qué mide cada benchmark
+## What each benchmark measures
 
-| Proyecto | Dirección | Caso de uso | Métricas |
-|----------|-----------|-------------|----------|
-| napi-rs | JS → Rust | Cálculos financieros pesados | ops/sec, latencia |
-| rustyscript | Rust → JS | Plugins dinámicos | startup time, throughput |
-| comparison | Ambas | Comparación lado a lado | tabla comparativa |
+| Project | Direction | Use case | Metrics |
+|---------|-----------|----------|---------|
+| napi-rs | JS → Rust | Heavy financial calculations | ops/sec, latency |
+| rustyscript | Rust → JS | Dynamic plugins | startup time, throughput |
+| comparison | Both | Side-by-side comparison | comparative table |
 
-## Resultados esperados
+## Expected results
 
-Según el blog, deberías ver mejoras de **28x-36x** al usar Rust para operaciones CPU-bound comparado con JavaScript puro.
+According to the blog, you should see **28x-36x** improvements when using Rust for CPU-bound operations compared to pure JavaScript.

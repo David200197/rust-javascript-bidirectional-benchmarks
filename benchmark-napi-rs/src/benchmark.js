@@ -3,14 +3,14 @@
 /**
  * Benchmark: JavaScript vs Rust (napi-rs)
  * 
- * Compara el rendimiento de funciones idénticas implementadas
- * en JavaScript puro vs Rust (via napi-rs)
+ * Compares the performance of identical functions implemented
+ * in pure JavaScript vs Rust (via napi-rs)
  */
 
 const path = require('path');
 const jsImpl = require('./js-implementations');
 
-// Intentar cargar el addon nativo
+// Try to load the native addon
 let rustImpl;
 try {
   rustImpl = require('../native/financial-metrics.linux-x64-gnu.node');
@@ -24,10 +24,10 @@ try {
       try {
         rustImpl = require('../native/financial-metrics.win32-x64-msvc.node');
       } catch (e4) {
-        console.error('❌ No se pudo cargar el addon nativo de Rust.');
-        console.error('   Ejecuta primero: cd native && npm run build');
+        console.error('❌ Could not load the native Rust addon.');
+        console.error('   Run first: cd native && npm run build');
         console.error('');
-        console.error('   Continuando solo con benchmarks de JavaScript...');
+        console.error('   Continuing with JavaScript benchmarks only...');
         rustImpl = null;
       }
     }
@@ -35,11 +35,11 @@ try {
 }
 
 // ============================================================================
-// Utilidades de benchmark
+// Benchmark utilities
 // ============================================================================
 
 /**
- * Ejecuta una función múltiples veces y mide el tiempo
+ * Runs a function multiple times and measures the time
  */
 function benchmark(name, fn, iterations = 1000) {
   // Warmup
@@ -47,16 +47,16 @@ function benchmark(name, fn, iterations = 1000) {
     fn();
   }
   
-  // Medición
+  // Measurement
   const times = [];
   for (let i = 0; i < iterations; i++) {
     const start = process.hrtime.bigint();
     fn();
     const end = process.hrtime.bigint();
-    times.push(Number(end - start) / 1e6); // Convertir a ms
+    times.push(Number(end - start) / 1e6); // Convert to ms
   }
   
-  // Estadísticas
+  // Statistics
   times.sort((a, b) => a - b);
   const sum = times.reduce((a, b) => a + b, 0);
   const mean = sum / times.length;
@@ -78,12 +78,12 @@ function benchmark(name, fn, iterations = 1000) {
 }
 
 /**
- * Genera datos de prueba
+ * Generates test data
  */
 function generatePrices(n) {
   const prices = [100];
   for (let i = 1; i < n; i++) {
-    // Random walk con drift
+    // Random walk with drift
     const change = (Math.random() - 0.48) * 2;
     prices.push(Math.max(1, prices[i-1] * (1 + change / 100)));
   }
@@ -117,16 +117,16 @@ function runBenchmarks(quick = false) {
   console.log('');
   
   // --------------------------------------------------------------------------
-  // Test 1: Métricas financieras
+  // Test 1: Financial metrics
   // --------------------------------------------------------------------------
-  console.log('📊 Test 1: Métricas Financieras');
+  console.log('📊 Test 1: Financial Metrics');
   console.log('─'.repeat(60));
   
   const testSizes = quick ? [10000, 100000] : [10000, 100000, 1000000];
   
   for (const size of testSizes) {
     const prices = generatePrices(size);
-    console.log(`\n   Array size: ${size.toLocaleString()} elementos`);
+    console.log(`\n   Array size: ${size.toLocaleString()} elements`);
     
     const jsResult = benchmark(
       `JS (n=${size})`,
@@ -196,21 +196,21 @@ function runBenchmarks(quick = false) {
   }
   
   // --------------------------------------------------------------------------
-  // Test 3: Ordenamiento
+  // Test 3: Sorting
   // --------------------------------------------------------------------------
-  console.log('\n\n📈 Test 3: Ordenamiento de Arrays');
+  console.log('\n\n📈 Test 3: Array Sorting');
   console.log('─'.repeat(60));
   
   const sortSizes = quick ? [10000, 100000] : [10000, 100000, 500000];
   
   for (const size of sortSizes) {
-    console.log(`\n   Array size: ${size.toLocaleString()} elementos`);
+    console.log(`\n   Array size: ${size.toLocaleString()} elements`);
     
-    // Generar nuevo array para cada iteración (evitar cache de arrays ordenados)
+    // Generate new array for each iteration (avoid cache of sorted arrays)
     const jsResult = benchmark(
       `JS sort(${size})`,
       () => jsImpl.sortNumbers(generateRandomArray(size)),
-      Math.floor(iterations / 10) // Menos iteraciones para sort
+      Math.floor(iterations / 10) // Fewer iterations for sort
     );
     console.log(`   JavaScript: ${jsResult.mean}ms`);
     
@@ -236,15 +236,15 @@ function runBenchmarks(quick = false) {
   }
   
   // --------------------------------------------------------------------------
-  // Test 4: Números primos (CPU intensivo)
+  // Test 4: Prime numbers (CPU intensive)
   // --------------------------------------------------------------------------
-  console.log('\n\n🔍 Test 4: Contar Primos (Criba de Eratóstenes)');
+  console.log('\n\n🔍 Test 4: Count Primes (Sieve of Eratosthenes)');
   console.log('─'.repeat(60));
   
   const primeLimits = quick ? [100000, 1000000] : [100000, 1000000, 10000000];
   
   for (const n of primeLimits) {
-    console.log(`\n   Primos hasta: ${n.toLocaleString()}`);
+    console.log(`\n   Primes up to: ${n.toLocaleString()}`);
     
     const jsResult = benchmark(
       `JS primes(${n})`,
@@ -275,16 +275,16 @@ function runBenchmarks(quick = false) {
   }
   
   // --------------------------------------------------------------------------
-  // Test 5: Hash de strings
+  // Test 5: String hashing
   // --------------------------------------------------------------------------
-  console.log('\n\n🔐 Test 5: Hash de Strings');
+  console.log('\n\n🔐 Test 5: String Hashing');
   console.log('─'.repeat(60));
   
   const stringSizes = quick ? [1000, 10000] : [1000, 10000, 100000];
   
   for (const size of stringSizes) {
     const testString = 'a'.repeat(size);
-    console.log(`\n   String length: ${size.toLocaleString()} caracteres`);
+    console.log(`\n   String length: ${size.toLocaleString()} characters`);
     
     const jsResult = benchmark(
       `JS hash(${size})`,
@@ -315,11 +315,11 @@ function runBenchmarks(quick = false) {
   }
   
   // --------------------------------------------------------------------------
-  // Resumen
+  // Summary
   // --------------------------------------------------------------------------
   console.log('\n');
   console.log('╔══════════════════════════════════════════════════════════════════╗');
-  console.log('║                         RESUMEN                                  ║');
+  console.log('║                           SUMMARY                                ║');
   console.log('╚══════════════════════════════════════════════════════════════════╝');
   
   if (results.length > 0) {
@@ -339,10 +339,10 @@ function runBenchmarks(quick = false) {
     console.log('└────────────────────┴──────────────┴──────────┴──────────┴─────────┘');
     
     const avgSpeedup = (results.reduce((sum, r) => sum + parseFloat(r.speedup), 0) / results.length).toFixed(1);
-    console.log(`\n   📈 Speedup promedio: ${avgSpeedup}x`);
+    console.log(`\n   📈 Average speedup: ${avgSpeedup}x`);
   } else {
-    console.log('\n   ⚠️  No se ejecutaron comparaciones con Rust.');
-    console.log('   Para ver las comparaciones, compila el addon nativo:');
+    console.log('\n   ⚠️  No comparisons with Rust were executed.');
+    console.log('   To see comparisons, compile the native addon:');
     console.log('   cd native && npm install && npm run build');
   }
   

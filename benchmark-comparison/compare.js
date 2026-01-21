@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 
 /**
- * Comparación de rendimiento: JS puro vs diferentes estrategias de optimización
+ * Performance comparison: Pure JS vs different optimization strategies
  * 
- * Este script compara:
- * 1. JavaScript puro
- * 2. JavaScript optimizado (typed arrays, etc.)
- * 3. Simulación de latencia de microservicios
- * 4. (Opcional) Rust via napi-rs si está disponible
+ * This script compares:
+ * 1. Pure JavaScript
+ * 2. Optimized JavaScript (typed arrays, etc.)
+ * 3. Microservices latency simulation
+ * 4. (Optional) Rust via napi-rs if available
  */
 
 // ============================================================================
-// Implementaciones
+// Implementations
 // ============================================================================
 
 /**
- * Versión JavaScript básica
+ * Basic JavaScript version
  */
 function calculateMetricsBasic(prices) {
   const n = prices.length;
@@ -46,19 +46,19 @@ function calculateMetricsBasic(prices) {
 }
 
 /**
- * Versión JavaScript optimizada con Float64Array
+ * Optimized JavaScript version with Float64Array
  */
 function calculateMetricsOptimized(prices) {
   const n = prices.length;
   
-  // Usar un solo bucle para calcular mean
+  // Use a single loop to calculate mean
   let sum = 0;
   for (let i = 0; i < n; i++) {
     sum += prices[i];
   }
   const mean = sum / n;
   
-  // Calcular variance en un solo bucle
+  // Calculate variance in a single loop
   let varianceSum = 0;
   for (let i = 0; i < n; i++) {
     const diff = prices[i] - mean;
@@ -66,14 +66,14 @@ function calculateMetricsOptimized(prices) {
   }
   const stdDev = Math.sqrt(varianceSum / n);
   
-  // Returns con pre-allocated array
+  // Returns with pre-allocated array
   const returnsLength = n - 1;
   const returns = new Float64Array(returnsLength);
   for (let i = 0; i < returnsLength; i++) {
     returns[i] = (prices[i + 1] - prices[i]) / prices[i];
   }
   
-  // Calcular todo en un solo bucle
+  // Calculate everything in a single loop
   let returnSum = 0;
   for (let i = 0; i < returnsLength; i++) {
     returnSum += returns[i];
@@ -101,18 +101,18 @@ function calculateMetricsOptimized(prices) {
 }
 
 /**
- * Simular latencia de microservicio (HTTP call)
+ * Simulate microservice latency (HTTP call)
  */
 async function calculateMetricsMicroservice(prices, networkLatencyMs = 1) {
-  // Simular latencia de red
+  // Simulate network latency
   await new Promise(resolve => setTimeout(resolve, networkLatencyMs));
   
-  // El cálculo real sería instantáneo en Rust del otro lado
+  // The actual calculation would be instant in Rust on the other side
   return calculateMetricsOptimized(prices);
 }
 
 // ============================================================================
-// Utilidades de benchmark
+// Benchmark utilities
 // ============================================================================
 
 function benchmark(name, fn, iterations = 1000) {
@@ -176,7 +176,7 @@ function generatePrices(n) {
 async function main() {
   console.log();
   console.log('╔══════════════════════════════════════════════════════════════════╗');
-  console.log('║     COMPARACIÓN: JS Básico vs Optimizado vs Microservicios       ║');
+  console.log('║      COMPARISON: Basic JS vs Optimized vs Microservices          ║');
   console.log('╚══════════════════════════════════════════════════════════════════╝');
   console.log();
   
@@ -184,41 +184,41 @@ async function main() {
   const results = [];
   
   for (const size of testSizes) {
-    console.log(`\n📊 Test con ${size.toLocaleString()} elementos`);
+    console.log(`\n📊 Test with ${size.toLocaleString()} elements`);
     console.log('─'.repeat(60));
     
     const prices = generatePrices(size);
-    const pricesArray = Array.from(prices); // Para la versión básica
+    const pricesArray = Array.from(prices); // For the basic version
     
-    // JavaScript básico
+    // Basic JavaScript
     const basicResult = benchmark(
-      'JS Básico',
+      'Basic JS',
       () => calculateMetricsBasic(pricesArray),
       size < 100000 ? 500 : 50
     );
-    console.log(`\n   JS Básico:     ${basicResult.mean.toFixed(3)}ms (${basicResult.opsPerSec} ops/sec)`);
+    console.log(`\n   Basic JS:     ${basicResult.mean.toFixed(3)}ms (${basicResult.opsPerSec} ops/sec)`);
     
-    // JavaScript optimizado
+    // Optimized JavaScript
     const optimizedResult = benchmark(
-      'JS Optimizado',
+      'Optimized JS',
       () => calculateMetricsOptimized(prices),
       size < 100000 ? 500 : 50
     );
-    console.log(`   JS Optimizado: ${optimizedResult.mean.toFixed(3)}ms (${optimizedResult.opsPerSec} ops/sec)`);
+    console.log(`   Optimized JS: ${optimizedResult.mean.toFixed(3)}ms (${optimizedResult.opsPerSec} ops/sec)`);
     
     const jsSpeedup = (basicResult.mean / optimizedResult.mean).toFixed(1);
-    console.log(`   ⚡ Mejora con optimización: ${jsSpeedup}x`);
+    console.log(`   ⚡ Improvement with optimization: ${jsSpeedup}x`);
     
-    // Microservicio simulado con diferentes latencias
-    console.log('\n   Simulación de microservicio (Rust remoto):');
+    // Simulated microservice with different latencies
+    console.log('\n   Microservice simulation (remote Rust):');
     
     for (const latency of [0.5, 1, 5, 10]) {
       const msResult = await benchmarkAsync(
-        `Microservice (${latency}ms latencia)`,
+        `Microservice (${latency}ms latency)`,
         () => calculateMetricsMicroservice(prices, latency),
         50
       );
-      console.log(`   - Latencia ${latency}ms: ${msResult.mean.toFixed(3)}ms total`);
+      console.log(`   - Latency ${latency}ms: ${msResult.mean.toFixed(3)}ms total`);
     }
     
     results.push({
@@ -229,36 +229,36 @@ async function main() {
     });
   }
   
-  // Resumen
+  // Summary
   console.log('\n');
   console.log('╔══════════════════════════════════════════════════════════════════╗');
-  console.log('║                         RESUMEN                                  ║');
+  console.log('║                           SUMMARY                                ║');
   console.log('╚══════════════════════════════════════════════════════════════════╝');
   console.log();
   
-  console.log('   Comparación de estrategias:');
+  console.log('   Strategy comparison:');
   console.log();
   console.log('   ┌─────────────────────────────────────────────────────────────────┐');
-  console.log('   │ Estrategia        │ Pro                     │ Contra            │');
+  console.log('   │ Strategy          │ Pro                     │ Con               │');
   console.log('   ├─────────────────────────────────────────────────────────────────┤');
-  console.log('   │ JS Básico         │ Simple, mantenible      │ Más lento         │');
-  console.log('   │ JS Optimizado     │ 2-5x más rápido         │ Menos legible     │');
-  console.log('   │ napi-rs (local)   │ 20-40x más rápido       │ Compilar Rust     │');
-  console.log('   │ Microservicio     │ Escala independiente    │ Latencia de red   │');
+  console.log('   │ Basic JS          │ Simple, maintainable    │ Slower            │');
+  console.log('   │ Optimized JS      │ 2-5x faster             │ Less readable     │');
+  console.log('   │ napi-rs (local)   │ 20-40x faster           │ Compile Rust      │');
+  console.log('   │ Microservice      │ Independent scaling     │ Network latency   │');
   console.log('   └─────────────────────────────────────────────────────────────────┘');
   console.log();
-  console.log('   Recomendación según caso de uso:');
+  console.log('   Recommendation by use case:');
   console.log();
-  console.log('   • Prototipo/MVP → JS Básico');
-  console.log('   • Producción normal → JS Optimizado');
-  console.log('   • Hotpath crítico → napi-rs (Rust local)');
-  console.log('   • Múltiples servicios/equipos → Microservicios');
+  console.log('   • Prototype/MVP → Basic JS');
+  console.log('   • Normal production → Optimized JS');
+  console.log('   • Critical hotpath → napi-rs (local Rust)');
+  console.log('   • Multiple services/teams → Microservices');
   console.log();
   
-  // Tabla de resultados
-  console.log('   Resultados del benchmark:');
+  // Results table
+  console.log('   Benchmark results:');
   console.log('   ┌──────────────┬────────────────┬────────────────┬─────────┐');
-  console.log('   │ Tamaño       │ JS Básico (ms) │ Optimizado (ms)│ Mejora  │');
+  console.log('   │ Size         │ Basic JS (ms)  │ Optimized (ms) │ Speedup │');
   console.log('   ├──────────────┼────────────────┼────────────────┼─────────┤');
   for (const r of results) {
     const size = r.size.toLocaleString().padStart(10);

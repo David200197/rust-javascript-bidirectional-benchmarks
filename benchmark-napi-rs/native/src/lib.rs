@@ -3,7 +3,7 @@
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 
-/// Métricas financieras calculadas
+/// Calculated financial metrics
 #[napi(object)]
 pub struct FinancialMetrics {
     pub mean: f64,
@@ -14,26 +14,26 @@ pub struct FinancialMetrics {
     pub skewness: f64,
 }
 
-/// Calcula métricas financieras completas para un array de precios
+/// Calculates complete financial metrics for a price array
 #[napi]
 pub fn calculate_financial_metrics(prices: Vec<f64>) -> FinancialMetrics {
     let n = prices.len() as f64;
     
-    // Media
+    // Mean
     let mean: f64 = prices.iter().sum::<f64>() / n;
     
-    // Desviación estándar
+    // Standard deviation
     let variance: f64 = prices.iter()
         .map(|p| (p - mean).powi(2))
         .sum::<f64>() / n;
     let std_dev = variance.sqrt();
     
-    // Retornos
+    // Returns
     let returns: Vec<f64> = prices.windows(2)
         .map(|w| (w[1] - w[0]) / w[0])
         .collect();
     
-    // Sharpe Ratio (anualizado)
+    // Sharpe Ratio (annualized)
     let avg_return: f64 = returns.iter().sum::<f64>() / returns.len() as f64;
     let return_variance: f64 = returns.iter()
         .map(|r| (r - avg_return).powi(2))
@@ -58,10 +58,10 @@ pub fn calculate_financial_metrics(prices: Vec<f64>) -> FinancialMetrics {
         }
     }
     
-    // Volatilidad anualizada
+    // Annualized volatility
     let volatility = return_std_dev * (252.0_f64).sqrt();
     
-    // Skewness (asimetría)
+    // Skewness
     let n_returns = returns.len() as f64;
     let skewness = if return_std_dev > 0.0 {
         returns.iter()
@@ -81,13 +81,13 @@ pub fn calculate_financial_metrics(prices: Vec<f64>) -> FinancialMetrics {
     }
 }
 
-/// Suma simple para verificar que el addon funciona
+/// Simple sum to verify the addon works
 #[napi]
 pub fn sum(a: i32, b: i32) -> i32 {
     a + b
 }
 
-/// Fibonacci recursivo optimizado (para benchmark de CPU puro)
+/// Optimized recursive Fibonacci (for pure CPU benchmark)
 #[napi]
 pub fn fibonacci(n: u32) -> u64 {
     fn fib_iter(n: u32) -> u64 {
@@ -106,14 +106,14 @@ pub fn fibonacci(n: u32) -> u64 {
     fib_iter(n)
 }
 
-/// Ordenamiento de array (para benchmark de memoria)
+/// Array sorting (for memory benchmark)
 #[napi]
 pub fn sort_numbers(mut numbers: Vec<f64>) -> Vec<f64> {
     numbers.sort_by(|a, b| a.partial_cmp(b).unwrap());
     numbers
 }
 
-/// Búsqueda de números primos hasta n (benchmark CPU intensivo)
+/// Prime number search up to n (CPU intensive benchmark)
 #[napi]
 pub fn count_primes(n: u32) -> u32 {
     if n < 2 {
@@ -136,7 +136,7 @@ pub fn count_primes(n: u32) -> u32 {
     is_prime.iter().filter(|&&x| x).count() as u32
 }
 
-/// Hash simple para benchmark de strings
+/// Simple hash for string benchmark
 #[napi]
 pub fn hash_string(input: String) -> String {
     let mut hash: u64 = 5381;
@@ -146,14 +146,14 @@ pub fn hash_string(input: String) -> String {
     format!("{:016x}", hash)
 }
 
-/// Procesa un array de objetos JSON (simulación de procesamiento de datos)
+/// Processes an array of JSON objects (data processing simulation)
 #[napi]
 pub fn process_data_batch(data: Vec<serde_json::Value>) -> Vec<serde_json::Value> {
     data.into_iter()
         .filter_map(|item| {
             if let Some(obj) = item.as_object() {
                 let mut new_obj = obj.clone();
-                // Simular transformación
+                // Simulate transformation
                 if let Some(value) = obj.get("value").and_then(|v| v.as_f64()) {
                     new_obj.insert("processed_value".to_string(), serde_json::json!(value * 1.1));
                     new_obj.insert("timestamp".to_string(), serde_json::json!(chrono_lite_timestamp()));

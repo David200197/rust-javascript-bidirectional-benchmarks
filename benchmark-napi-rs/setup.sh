@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ============================================================================
-# Setup script para benchmark-napi-rs
+# Setup script for benchmark-napi-rs
 # ============================================================================
 
 set -e
@@ -12,44 +12,44 @@ echo "║            Setup: benchmark-napi-rs (JS → Rust)                  ║
 echo "╚══════════════════════════════════════════════════════════════════╝"
 echo ""
 
-# Verificar Rust
+# Check Rust
 if ! command -v rustc &> /dev/null; then
-    echo "❌ Rust no está instalado"
-    echo "   Instálalo con: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
+    echo "❌ Rust is not installed"
+    echo "   Install it with: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
     exit 1
 fi
 echo "✅ Rust: $(rustc --version)"
 
-# Verificar Node.js
+# Check Node.js
 if ! command -v node &> /dev/null; then
-    echo "❌ Node.js no está instalado"
+    echo "❌ Node.js is not installed"
     exit 1
 fi
 echo "✅ Node.js: $(node --version)"
 
-# Verificar npm
+# Check npm
 if ! command -v npm &> /dev/null; then
-    echo "❌ npm no está instalado"
+    echo "❌ npm is not installed"
     exit 1
 fi
 echo "✅ npm: $(npm --version)"
 
-# Instalar @napi-rs/cli globalmente si no existe
+# Install @napi-rs/cli globally if it doesn't exist
 if ! command -v napi &> /dev/null; then
     echo ""
-    echo "📦 Instalando @napi-rs/cli..."
+    echo "📦 Installing @napi-rs/cli..."
     npm install -g @napi-rs/cli
 fi
-echo "✅ napi-rs CLI instalado"
+echo "✅ napi-rs CLI installed"
 
-# Instalar dependencias del proyecto principal
+# Install main project dependencies
 echo ""
-echo "📦 Instalando dependencias del proyecto..."
+echo "📦 Installing project dependencies..."
 npm install
 
-# Instalar y compilar el addon nativo
+# Install and compile the native addon
 echo ""
-echo "🔨 Compilando addon nativo de Rust..."
+echo "🔨 Compiling native Rust addon..."
 cd native
 npm install
 npm run build
@@ -57,11 +57,11 @@ cd ..
 
 echo ""
 echo "╔══════════════════════════════════════════════════════════════════╗"
-echo "║                    ✅ Setup completado!                          ║"
+echo "║                    ✅ Setup completed!                           ║"
 echo "╚══════════════════════════════════════════════════════════════════╝"
 echo ""
-echo "   Ejecuta los benchmarks con:"
-echo "   npm run benchmark        # Benchmark completo"
-echo "   npm run benchmark:quick  # Benchmark rápido"
-echo "   npm run test             # Verificar que funciona"
+echo "   Run the benchmarks with:"
+echo "   npm run benchmark        # Full benchmark"
+echo "   npm run benchmark:quick  # Quick benchmark"
+echo "   npm run test             # Verify it works"
 echo ""

@@ -1,7 +1,7 @@
 {
   "name": "benchmark-comparison",
   "version": "1.0.0",
-  "description": "Comparación general de rendimiento: JS puro vs Rust integrado vs Microservicios",
+  "description": "General performance comparison: Pure JS vs Integrated Rust vs Microservices",
   "type": "module",
   "scripts": {
     "compare": "node compare.js",

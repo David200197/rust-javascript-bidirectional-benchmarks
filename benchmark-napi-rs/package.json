@@ -1,7 +1,7 @@
 {
   "name": "benchmark-napi-rs",
   "version": "1.0.0",
-  "description": "Benchmark: Node.js llamando a Rust con napi-rs",
+  "description": "Benchmark: Node.js calling Rust with napi-rs",
   "main": "src/index.js",
   "scripts": {
     "build:native": "cd native && npm run build",
